@@ -1,0 +1,10 @@
+<!-- 必须写 frame-size + 强制渲染，解决相机初始化失败 -->
+<camera 
+  device-position="back" 
+  style="width: 100%; height: 100vh;"
+  frame-size="small"
+  resolution="low"
+  binderror="onCameraError"
+></camera>
+
+<view class="result">{{text}}</view>
