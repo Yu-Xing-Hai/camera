@@ -1,0 +1,51 @@
+<view class="guide-container">
+  <view class="guide-slides">
+    <swiper bindchange="onSlideChange" indicator-dots="{{true}}" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#4CAF50">
+      <!-- 第一页：介绍功能 -->
+      <swiper-item>
+        <view class="slide-content">
+          <view class="slide-icon">🎯</view>
+          <view class="slide-title">AI辅助构图</view>
+          <view class="slide-desc">让AI帮你找到最佳构图位置，拍出专业级照片</view>
+          <view class="slide-image">
+            <view class="camera-mock">
+              <view class="target-dot-guide"></view>
+            </view>
+          </view>
+        </view>
+      </swiper-item>
+      
+      <!-- 第二页：靶心概念 -->
+      <swiper-item>
+        <view class="slide-content">
+          <view class="slide-icon">🎯</view>
+          <view class="slide-title">靶心</view>
+          <view class="slide-desc">绿色圆圈是理想构图位置，根据场景自动计算</view>
+          <view class="slide-image">
+            <view class="camera-mock">
+              <view class="target-dot-guide"></view>
+              <view class="target-label">靶心</view>
+            </view>
+          </view>
+        </view>
+      </swiper-item>
+      
+      <!-- 第三页：准星概念 -->
+      <swiper-item>
+        <view class="slide-content">
+          <view class="slide-icon">🎯</view>
+          <view class="slide-title">准星</view>
+          <view class="slide-desc">点击屏幕时会显示黄色聚焦环，帮助你精准对焦</view>
+          <view class="slide-image">
+            <view class="camera-mock">
+              <view class="focus-ring-guide"></view>
+              <view class="focus-label">准星</view>
+            </view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+    
+    <view class="start-btn" bindtap="startUsing">开始使用</view>
+  </view>
+</view>

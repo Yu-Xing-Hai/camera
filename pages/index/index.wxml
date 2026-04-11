@@ -1,10 +1,27 @@
-<!-- 必须写 frame-size + 强制渲染，解决相机初始化失败 -->
-<camera 
-  device-position="back" 
-  style="width: 100%; height: 100vh;"
-  frame-size="small"
-  resolution="low"
-  binderror="onCameraError"
-></camera>
-
-<view class="result">{{text}}</view>
+<camera device-position="back" style="width: 100%; height: 100vh;" frame-size="small" resolution="low" binderror="onCameraError" bindready="onCameraReady" bindtap="onCameraTap"></camera>
+<cover-view class="distance-prompt" hidden="{{!showDistancePrompt}}">
+    <cover-view class="distance-icon {{distanceType === 'far' ? 'arrow-down' : 'arrow-up'}}"></cover-view>
+    <cover-view class="distance-text">{{distanceText}}</cover-view>
+</cover-view>
+<cover-view class="multi-face-prompt" hidden="{{!showMultiFacePrompt}}">
+    <cover-view class="multi-face-text">检测到多个人物，点击选择主体</cover-view>
+</cover-view>
+<cover-view class="aiming-system" hidden="{{!showAimingSystem}}">
+    <cover-view class="target-dot" style="left: {{targetDotX}}px; top: {{targetDotY}}px;"></cover-view>
+</cover-view>
+<cover-view class="face-labels" hidden="{{!showFaceLabels}}">
+    <cover-view wx:for="{{faceLabels}}" wx:key="index" class="face-label {{item.selected ? 'selected' : ''}}" style="left: {{item.x}}px; top: {{item.y}}px;" bindtap="onFaceLabelTap" data-index="{{index}}">
+        {{item.label}}
+    </cover-view>
+</cover-view>
+<cover-view class="shutter-btn" bindtap="onShutterTap"></cover-view>
+<cover-view class="focus-ring-container" hidden="{{!showFocusRing}}">
+    <cover-view class="focus-ring" style="left: {{focusX}}px; top: {{focusY}}px;"></cover-view>
+</cover-view>
+<cover-view class="result">{{text}}</cover-view>
+<cover-view class="green-circle-hint" hidden="{{!showGreenCircleHint}}">
+    <cover-view class="cloud">
+        <cover-view class="cloud-text">{{greenCircleHintText}}</cover-view>
+        <cover-view class="cloud-arrow"></cover-view>
+    </cover-view>
+</cover-view>
